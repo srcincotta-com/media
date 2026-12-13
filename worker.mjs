@@ -1,22 +1,26 @@
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
 const parse=s=>JSON.parse(new TextDecoder().decode(decode(s)))
-const denial=()=>new Response('Private archive',{status:403,headers:{'Cache-Control':'private, no-store'}})
+const denial=(code)=>new Response('Private archive · '+code,{status:403,headers:{'Cache-Control':'private, no-store'}})
 export default {async fetch(req,env){
  const url=new URL(req.url)
  const members = new Set((env.MEMBERS || '').split(',').filter(Boolean))
- if(!['https://media.srcincotta.com','https://auth.srcincotta.com'].includes(url.origin)||!['GET','HEAD'].includes(req.method))return denial()
- if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.TEAM_URL)||!env.ACCESS_AUD)return denial()
+ if(!['https://media.srcincotta.com','https://auth.srcincotta.com'].includes(url.origin)||!['GET','HEAD'].includes(req.method))return denial('request')
+ if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.TEAM_URL)||!env.ACCESS_AUD)return denial('settings')
+ let stage='session'
  try{
-  const pieces=req.headers.get('Cf-Access-Jwt-Assertion').split('.')
-  if(pieces.length!==3)return denial()
+  const pieces=(req.headers.get('Cf-Access-Jwt-Assertion')||'').split('.')
+  if(pieces.length!==3)return denial('session')
   const [h,p,s]=pieces, head=parse(h), body=parse(p), now=Date.now()/1000
-  if(head.alg!=='RS256'||!head.kid||body.iss!==env.TEAM_URL||!Array.isArray(body.aud)||!body.aud.includes(env.ACCESS_AUD)||!Number.isFinite(body.exp)||body.exp<=now||body.nbf>now||body.type!=='app'||!members.has(body.email))return denial()
-  const res=await fetch(env.TEAM_URL+'/cdn-cgi/access/certs',{redirect:'error'})
-  if(!res.ok)return denial()
+  if(head.alg!=='RS256'||!head.kid||body.iss!==env.TEAM_URL||!Array.isArray(body.aud)||!body.aud.includes(env.ACCESS_AUD)||!Number.isFinite(body.exp)||body.exp<=now||body.nbf>now||body.type!=='app'||!members.has(body.email))return denial('claims')
+  stage='keys'
+  const res=await fetch(env.TEAM_URL+'/cdn-cgi/access/certs',{redirect:'manual'})
+  if(!res.ok)return denial('keys-'+res.status)
   const jwk=(await res.json()).keys.find(k=>k.kid===head.kid&&k.kty==='RSA')
+  stage='key-import'
   const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify'])
-  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p)))return denial()
- }catch{return denial()}
+  stage='signature'
+  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p)))return denial('signature')
+ }catch{return denial(stage)}
 
  if (url.hostname === 'auth.srcincotta.com') {
    return Response.redirect('https://media.srcincotta.com/screenshots',302)
