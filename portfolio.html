@@ -1,0 +1,28 @@
+<section id="portfolio" hidden>
+<small>Selected links · Silvia Cincotta</small>
+<h2>On the portfolio site</h2>
+<p>Open a collection on Silvia’s site to see the photography and credits.</p>
+<div class="collections">
+<a href="https://www.silviacincotta.com/information">Profile ↗</a>
+<a href="https://www.silviacincotta.com/personal-projects">Personal projects ↗</a>
+<a href="https://www.silviacincotta.com/celebrity">Celebrity ↗</a>
+<a href="https://www.silviacincotta.com/advertising">Advertising ↗</a>
+<a href="https://www.silviacincotta.com/mens-grooming">Men’s grooming ↗</a>
+<a href="https://www.silviacincotta.com/">Full portfolio ↗</a>
+</div>
+<h2>Vector studies</h2>
+<button class="shot"><img src="/studio.svg" alt="Studio monogram, SVG study"><span>SC · SVG study</span></button>
+</section>
+<style>
+.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.collections a{padding:1.4rem;background:#e8e9df;font:24px Georgia;text-decoration:none}
+.collections a:hover{background:#dadfd0}
+dialog[open]{display:flex;flex-direction:column;width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;box-sizing:border-box}
+.pane{overflow:auto;flex:1;min-height:0;background:#161915;cursor:grab}
+.pane:active{cursor:grabbing}
+.pane img{margin:auto;max-width:none;height:auto;user-select:none}
+dialog .row{padding:0 0 10px;gap:6px}
+dialog button{padding:6px 12px}
+body:has(dialog[open]){overflow:hidden}
+</style>
+<dialog aria-label="Image viewer"><div class="row"><b></b><button class="minus" aria-label="Zoom out">−</button><output></output><button class="plus" aria-label="Zoom in">+</button><button class="fit">Fit</button><button class="actual">Actual size</button><a target="_blank" rel="noopener noreferrer">Original ↗</a><button class="close">Close</button></div><div class="pane" tabindex="0"><img draggable="false" alt=""></div></dialog>

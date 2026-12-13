@@ -1,0 +1,10 @@
+{
+  "id": "image-viewer",
+  "status": "candidate",
+  "source": "https://github.com/srcincotta-com/media/blob/main/viewer.js",
+  "consumer": "https://media.srcincotta.com/screenshots",
+  "capabilities": ["actual-size", "fit", "pan", "zoom", "open-original"],
+  "tests": "node --test test.mjs",
+  "license": "NOASSERTION",
+  "proposedCatalog": "https://gwasai.com/oss"
+}

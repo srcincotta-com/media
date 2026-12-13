@@ -1,0 +1,7 @@
+bundle.mjs
+.env*
+*.env
+*.png
+*.zip
+conversations*.json
+.dev.vars*
