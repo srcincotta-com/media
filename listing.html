@@ -1,0 +1,303 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Miami Beach • Independent design study</title>
+<style>*{box-sizing:border-box}
+:root{--blue:#34a6d4;--ink:#11192a;--gray:#f5f6f6;scroll-padding-top:68px}
+body{margin:auto;max-width:940px;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+button,a,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;background:white;border:1px solid;border-radius:8px;padding:0 10px;height:36px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500}
+button:disabled{cursor:not-allowed}
+.blue{background:var(--blue);color:white;border:none}
+header{height:120px;padding:8px 15px;color:#666}
+.row,nav,aside{display:flex;justify-content:space-between;align-items:center}
+.logo{text-align:center;font:bold 24px/1 Arial;letter-spacing:.4px;color:var(--blue);-webkit-text-stroke:.55px;margin-top:12px}
+.logo i{display:block;font:italic 25px/1 cursive;letter-spacing:-1px}
+header button{border:none;padding:0;margin-top:22px;color:#333;gap:6px}
+nav,aside{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,940px);background:white;z-index:4;text-align:center}
+nav{top:0;padding:6px 16px;font-size:12px;border-bottom:1px solid #eee}
+aside{bottom:0;padding:12px 20px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ccc;gap:12px}
+aside>*{flex:1;font-size:14px}
+[hidden]{display:none!important}
+figure{margin:0;position:relative;background:linear-gradient(140deg,#edeae3,#d3dadb);aspect-ratio:4/3;border-radius:5px;overflow:hidden;touch-action:pan-y}
+figure img{width:100%;height:100%;object-fit:cover;position:absolute}
+figure button{height:32px;font-size:12px;border:none;padding:0 14px}
+.cover,.empty{position:absolute;inset:0;width:100%;height:100%;background:none;display:grid;place-content:center;text-align:center;color:#475669;font-size:15px;gap:8px}
+.empty svg{margin:auto;width:54px;height:54px}
+.tools,.foot{position:absolute;top:12px;left:16px;right:16px;display:flex;gap:8px}
+.foot{top:auto;bottom:8px;left:8px;right:8px;justify-content:space-between}
+.icon{width:32px;height:32px;padding:6px;border:1px solid #ddd;font-size:19px}
+.tools button:first-child{margin-right:auto}
+[aria-pressed=true]{color:#c73551}
+section,article,footer{margin:20px 16px 36px}
+.notice{background:#e7f4fa;border:1px solid #bfd2db;padding:11px 8px;border-radius:6px;font-size:13px;margin-bottom:24px;min-height:62px}
+small,.sub{color:#626977;display:block}
+small{font-size:12px}
+mark{background:#dbdcde;color:inherit;display:inline-block;font-size:13px;border-radius:6px;padding:3px 12px}
+h1{font-size:31px;line-height:1.15;margin:7px 0}
+h2{font-size:21px;border-bottom:1px solid #eee;padding-bottom:9px}
+h3{font-size:17px;font-weight:500;margin:22px 0 10px}
+.address{color:#404859;font-size:18px;font-weight:600;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 8px;background:var(--gray);border-radius:8px;padding:16px;margin:24px 0;font-size:14px}
+.grid div{display:flex;align-items:center;gap:12px}
+svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.35;fill:none;color:#626977;flex:none}
+.icon svg{width:16px;height:16px;color:inherit}
+.grid small{margin-top:3px;font-weight:400}
+.wide{width:100%}
+p{margin:23px 0;color:#424959;line-height:1.38}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px;vertical-align:top}
+td:first-child{width:46%;color:#626977}
+tr:nth-child(odd),.card{background:var(--gray)}
+.box td{background:white;border:1px solid #ddd;border-width:0 0 1px;padding:11px}
+.box,.school{border:1px solid #ddd;border-radius:7px;padding:4px}
+.card,.map,footer{text-align:center;padding:22px;border-radius:6px}
+.card button{margin-top:14px}
+.map{height:232px;display:grid;place-items:center;background:repeating-linear-gradient(65deg,#e4eee9 0 34px,#fff 35px 42px),#eee}
+iframe{width:100%;height:300px;border:none}
+label{display:block;margin:16px 0;font-size:14px}
+input,select{display:block;background:white;border:1px solid #ddd;padding:10px 14px;border-radius:6px;margin-top:9px;width:100%;font-size:16px}
+output{display:block;font-size:36px}
+.bar{height:9px;border-radius:6px;margin:12px 0}
+.school{padding:18px;margin:10px auto}
+footer{color:#636973;font-size:13px}
+dialog{border:none;border-radius:8px;padding:18px;width:min(92%,470px);color:inherit}
+dialog::backdrop{background:#101721aa}
+dialog a{display:block;padding:16px 0;text-decoration:none;font-size:19px}
+dialog.full{background:#111;color:white;width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:12px}
+.full figure{margin:5vh auto 12px;width:min(100%,85vh)}
+.full img{object-fit:contain;background:#111}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:370px){.logo{font-size:19px}.grid{padding:10px}.grid div{gap:5px}aside{padding-inline:6px}}
+@media(min-width:760px){main{display:grid;grid-template-columns:58% 42%;align-items:start}header,footer{grid-column:1/-1}article{margin-top:0}section{grid-column:1}#mortgage{grid-column:2;grid-row:3/7}#details{grid-row:5}dialog figure{position:relative;top:0}}
+figure.fold{aspect-ratio:auto;height:56px}
+.fold .foot,.fold .empty{display:none}
+@media(min-width:375px){.logo{font-size:26px;letter-spacing:.65px}}
+.logo i{font-family:"Snell Roundhand","Brush Script MT",cursive}
+.grid{column-gap:24px;row-gap:22px}
+.foot button{font-size:13px}
+.foot button:last-child{min-width:148px}
+@media(max-width:390px){.grid{column-gap:8px;font-size:13px}.logo{font-size:23px}}
+@media(min-width:760px){#overview{grid-row:2/4}#mortgage{grid-row:4/8}#location{grid-row:3}#contact{grid-row:4}}
+figure{touch-action:pan-y pinch-zoom}
+dialog.full[open]{display:flex;flex-direction:column;gap:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.full #viewer{flex:1;width:100%;min-height:0;margin:0;background:#111}
+.full #viewer img{inset:0}
+#caption{text-align:center;font-size:13px;overflow-wrap:anywhere}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;flex:none}
+.thumbs button{padding:0;border:2px solid transparent;width:70px;height:54px;flex:none;overflow:hidden}
+.thumbs img{position:static;object-fit:cover;width:100%;height:100%}
+.thumbs [aria-current=true]{border-color:var(--blue)}
+.full button{color:var(--ink)}
+</style>
+<body><main></main><dialog></dialog>
+<script>
+const fields={"address": {"value": "1570 Meridian Ave #8", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "city": {"value": "Miami Beach", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "state": {"value": "FL", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "zip": {"value": "33139", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "county": {"value": "Miami-Dade", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "type": {"value": "Condominium", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "beds": {"value": "1 + den", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "baths": {"value": "2 Full", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "area": {"value": 803, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "year": {"value": 1935, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "entry": {"value": 2, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "mls": {"value": "A12035858", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "folio": {"value": "02-32-34-140-0080", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "style": {"value": "Garden apartment • corner unit", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "construction": {"value": "Concrete block", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "interior": {"value": "Walk-in closet, decorative fireplace, den", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "appliances": {"value": "Washer, dryer, dishwasher, refrigerator, microwave, disposal", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "floor": {"value": "Wood", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "parking": {"value": "On street", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "exterior": {"value": "None reported", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "view": {"value": "Garden", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "cool": {"value": "Central air, ceiling fans", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "heat": {"value": "Central", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "lease": {"value": "Leasing allowed, no daily rentals", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "schools": {"value": ["Fienberg/Fisher K-8 Center", "Nautilus Middle School", "Miami Beach Senior High School"], "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": "Confirm boundaries with district"}, "sale": {"value": 525000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-07-15", "notes": null}, "asking": {"value": 550000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-06-12", "notes": null}, "pending": {"value": 550000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-06-18", "notes": null}, "prior": {"value": 410000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2022-02-18", "notes": null}, "taxes": {"value": 6664, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2025", "notes": "Public history via Zillow"}, "tax24": {"value": 6683, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2024", "notes": "Public history via Zillow"}, "tax23": {"value": 6521, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2023", "notes": "Public history via Zillow"}, "hoa": {"value": 799, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "amenities": {"value": "Bike storage, barbecue", "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "security": {"value": "Secured lobby, smoke detector", "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "pets": {"value": "Allowed per listing • confirm limits", "source": "https://www.miamiluxuryhomes.com/property/A12035858/1570-meridian-ave-miami-beach-fl-33139/closed/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "building": {"value": "The Palm Residences South Beach", "source": null, "verifiedOn": null, "status": "owner supplied", "effective": null, "notes": null}, "stories": {"value": 2, "source": null, "verifiedOn": null, "status": "owner supplied", "effective": null, "notes": null}, "coordinates": {"value": null, "source": null, "verifiedOn": null, "status": "unknown", "effective": null, "notes": null}, "gallery": {"value": 0, "source": null, "verifiedOn": null, "status": "awaiting authorized photos", "effective": null, "notes": "photos/manifest.json"}}, photos=[]
+function monthly(price,percent,years,rate,taxes,hoa,insurance){
+  const loan=price*(100-percent)/100, r=rate/1200, n=years*12
+  const pi=r?loan*r/-Math.expm1(-n*Math.log1p(r)):loan/n
+  return {loan,pi,tax:taxes/12,insurance:insurance/12,hoa,total:pi+(taxes+insurance)/12+hoa}
+}
+if(typeof module!=='undefined')module.exports=monthly
+
+const $=s=>document.querySelector(s), p=Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value]))
+const money=v=>'$'+Math.round(v).toLocaleString('en-US'), city=p.city+", "+p.state+" "+p.zip
+const icons=['M2 14L14 2l12 12M5 11v14h18V11M12 14h5v5h-5Z','M1 6v16M1 18h26v4M14 18v-8h9q4 0 4 5v3M7 7a3 3 0 1 0 .1 0','M1 13h26v5q0 5-5 5H6q-5 0-5-5ZM5 13V4q0-5 7-2M6 23l-3 3m19-3 3 3','M3 3h22v9H12v13H3ZM8 3v4m5-4v4m5-4v4M3 12h4m-4 5h4','M2 22h17v-5H6v-6h8V6H9v5M2 22v-5h4M18 14l5-9 4 9q-4 9-9 0','M2 7l8-4 8 4 8-4v19l-8 4-8-4-8 4ZM10 3v19m8-15v19','M2 4h24v20H2ZM2 21l9-10 6 7 4-4 5 6M18 8a2 2 0 1 0 .1 0','M7 13L21 5M7 15l14 8M5 11a3 3 0 1 0 .1 0M22 1a3 3 0 1 0 .1 0M22 20a3 3 0 1 0 .1 0']
+const svg=i=>`<svg aria-hidden="true" viewBox="0 0 28 28"><path d="${icons[i]}"/></svg>`
+const btn=(id,t,cls='',attrs='')=>`<button data-id="${id}" class="${cls}" ${attrs}>${t}</button>`
+const fav=()=>btn('property.favorite','♥','icon','aria-label="Favorite" aria-pressed="false"')
+const share=()=>btn('property.share',svg(7),'icon','aria-label="Share"')
+const contact=btn('property.contact','Contact Agent','','disabled title="Unavailable for historical sale"')
+const tour=btn('property.tour','◉  Request Tour','blue','disabled title="Tour unavailable"')
+const logo='<div class="logo">DISCOVER HOMES<i>— Miami —</i></div>'
+const table=rows=>'<table>'+rows.map(([key,val])=>`<tr><td>${key}</td><td>${val}</td></tr>`).join('')+'</table>'
+const costFields=[
+ ['purchase_price','Purchase price',p.sale],['down_payment','Down Payment (%)',20],['loan_term','Term',30],['interest_rate','Rate (%)',7.38],['tax','Annual property taxes',p.taxes],['hoa','Monthly HOA',p.hoa],['insurance','Annual insurance',0]]
+const mapUrl='https://www.google.com/maps?q='+encodeURIComponent(p.address+' '+city)
+const galleryCount=photos.length
+const galleryLabel=galleryCount?'▣  View All '+galleryCount+(galleryCount===1?' Photo':' Photos'):'▣  0 Photos'
+const actions=`${share()}${fav()}`
+const more=btn('property.description.expand','Read More','','aria-expanded="false"')
+const details=[
+ ['Community Information',[['Address',p.address+'<br>'+city],['County',p.county],['City',p.city],['Building',p.building+' *'],['Zip Code',p.zip]]],
+ ['School Information',[['High School',p.schools[2]],['Middle School',p.schools[1]]]],
+ ['Architecture',[['Style',p.style],['Bedrooms',p.beds],['Bathrooms',p.baths],['Year Built',p.year],['Stories',p.stories+' *'],['Building Area',p.area+' Sq. Ft.'],['Construction',p.construction],['Parking Features',p.parking]]],
+ ['Features / Amenities',[['Interior Features',p.interior],['Appliances',p.appliances],['Flooring',p.floor],['Exterior Features',p.exterior],['Entry Level',p.entry],['Security Features',p.security],['Cooling',p.cool],['Heating',p.heat]]],
+ ['Property Features',[['View',p.view],['Amenities',p.amenities],['Pets',p.pets],['Rentals',p.lease],['Folio',p.folio]]],
+ ['Tax and Financial Info',[['Tax Year',fields.taxes.effective],['Tax Annual Amount',money(p.taxes)],['Association Fee',money(p.hoa)+' Monthly'],...['tax24','tax23'].map(k=>[fields[k].effective+' taxes',money(p[k])])]],
+ ['Property History',['sale','pending','asking','prior'].map((k,i)=>[fields[k].effective,['Sold','Pending','Listed','Sold'][i]+' • '+money(p[k])])]]
+$('main').innerHTML=`
+<header id="home"><div class="row"><small aria-disabled="true">Login / Register　　 🇺🇸 ﹀</small><small>Independent study</small></div><div class="row">${logo}${btn('property.menu','<span style="font-size:23px">☰</span> MENU')}</div></header>
+<nav hidden><a class="btn icon" href="#home" data-id="property.top" aria-label="Back to top">︽</a><div><b>${p.address}</b><br>${city}</div><div style="display:flex;gap:6px">${actions}</div></nav>
+<figure data-id="property.gallery"><div id="slide"></div>${btn('property.gallery.fullscreen','','cover','aria-label="Open gallery"'+(galleryCount?'':' disabled'))}
+<div class="tools">${btn('property.gallery.collapse','︽','icon','aria-label="Collapse gallery"')}${actions}</div>
+<div class="foot">${btn('property.virtual','◉  Virtual Tour','blue','disabled')}${btn('property.gallery.open',galleryLabel,'',galleryCount?'':'disabled')}</div></figure>
+<article id="overview"><div class="notice">Independent study • Sold ${fields.sale.effective}<div class="sub">Contact and tours unavailable</div></div>
+<mark>Sold</mark><h1>${money(p.sale)}</h1><div class="address">${p.address}</div><div class="sub">${city}</div>
+<div class="grid">${['Property Type','Beds','Baths','Sq. Ft.','Year Built','County'].map((name,i)=>`<div>${svg(i)}<b>${p[['type','beds','baths','area','year','county'][i]]}<small>${name}</small></b></div>`).join('')}</div>
+<a class="btn wide" href="#details" data-id="property.details.open">View All Property Details</a>
+<p>${p.address} is a second-floor corner apartment at ${p.building} in Miami Beach. The ${p.area}-square-foot home has a bedroom, a separate den and two full bathrooms.<span hidden id="extra"> Wood floors and a decorative fireplace frame the living space. The listing describes garden views, a walk-in closet and in-unit laundry. Residents shared bicycle storage and a barbecue area.</span></p>${more}
+<div class="box" style="margin-top:18px">${table([['MLS #',p.mls],['Monthly HOA',money(p.hoa)],['Sold',fields.sale.effective]])}</div></article>
+<section id="location"><h2>Location</h2><div class="map">${btn('property.map','Show Location Map','blue')}</div></section>
+<section id="contact"><h2>Contact Agent</h2><div class="card">Contact Buyer’s Agent<small>Unavailable • historical listing</small>${contact} ${tour}</div></section>
+<section id="details"><h2>Property Details</h2>${details.map(([name,rows])=>'<h3>'+name+'</h3>'+table(rows)).join('')}<small>* Owner supplied. All fees and rules are historical. Verify with the association.</small></section>
+<section id="mortgage"><h2>Mortgage Calculator</h2>${costFields.map(([id,name,v])=>`<label>${name}${id==='loan_term'?'<select data-id="mortgage.loan_term">'+[30,25,20,15,10].map(y=>'<option value="'+y+'">'+y+' Years</option>').join('')+'</select>':`<input type=number min=0 max=${[1,3].includes(costFields.findIndex(f=>f[0]===id))?100:1000000000} step=any inputmode=decimal data-id="mortgage.${id}" value="${v}">`}</label>`).join('')}
+<small>Illustrative financing. Historical taxes and dues. Enter an insurance estimate to include coverage.</small><div class="card" aria-live="polite" id="result"></div></section>
+<section id="schools"><h2>Schools</h2>Confirm attendance boundaries with the school district.${p.schools.map(s=>`<div class="school">${s}</div>`).join('')}</section>
+<section><h2>Walking and Transportation</h2><a data-id="property.directions" class="btn blue" href="${mapUrl}">Explore on Google Maps</a></section>
+<section><h2>Schedule a Tour</h2>${tour}<small>Scheduling unavailable</small><h2>Similar Listings</h2>Live listings unavailable<h2>Similar Recently Sold Listings</h2>Comparable sales unavailable</section>
+<footer>${logo}<p>Independent design study based on Discover Homes Miami. No affiliation with the brokerage. Historical information only.</p><a data-id="property.source" href="${fields.sale.source}">Sale history</a> · <a href="${fields.address.source}" data-id="property.record">Listing details</a> · <a href="#home" data-id="property.home">Home</a></footer>
+<aside>${contact}${tour}</aside>`
+function calculate(){
+ const inputs=[...document.querySelectorAll('#mortgage input,#mortgage select')]
+ if(inputs.some(i=>!i.value||!i.validity.valid)){ $('#result').textContent='Enter values in range (percentages 0–100).';return }
+ const [price,down,...rest]=inputs.map(i=>+i.value)
+ const {loan,pi,hoa,tax,insurance,total}=monthly(price,down,...rest)
+ const x=total?100*pi/total:0
+ $('#result').innerHTML=`Estimated monthly payment<output>${money(total)}</output><small>Principal & interest • Other costs</small><div class="bar" style="background:linear-gradient(to right,var(--blue) ${x}%,#555 ${x}%)"></div>`+table([['Down payment',money(price*down/100)],['Loan principal',money(loan)],['Principal & interest',money(pi)],['Taxes',money(tax)],['Insurance',money(insurance)],['HOA',money(hoa)]])
+}
+$('#mortgage').oninput=calculate
+calculate()
+
+let index=0,saved=false
+try{saved=localStorage.getItem(p.folio)==='yes'}catch{}
+const dialog=$('dialog')
+function refresh(){
+ document.querySelectorAll('[data-id="property.favorite"]').forEach(el=>el.setAttribute('aria-pressed',saved))
+ if(!galleryCount){
+  $('#slide').innerHTML='<div class="empty">'+svg(6)+'<small>Photography pending</small></div>'
+  return
+ }
+ const photo=photos[index]
+ for(const selector of ['#slide','#viewer']){
+  const host=$(selector)
+  if(!host||host.dataset.index===String(index))continue
+  const image=new Image()
+  image.alt=photo.alt
+  image.loading=index===0?'eager':'lazy'
+  if(!index)image.fetchPriority='high'
+  image.sizes=selector==='#slide'?'(min-width:760px) 545px, 100vw':'100vw'
+  image.srcset=photo.srcset
+  image.src=photo.src
+  image.onerror=()=>{if(host.contains(image))host.textContent='Image could not load'}
+  host.replaceChildren(image)
+  host.dataset.index=index
+ }
+ if($('#viewer')){
+  $('#caption').textContent=[(index+1)+' / '+galleryCount,photo.caption,photo.attribution].filter(Boolean).join(' • ')
+  document.querySelectorAll('.thumbs button').forEach((el,i)=>{
+   el.setAttribute('aria-current',i===index)
+   if(i===index)el.scrollIntoView({block:'nearest',inline:'nearest'})
+  })
+ }
+}
+function move(n){
+ if(!galleryCount)return
+ index=(index+n+galleryCount)%galleryCount
+ refresh()
+}
+function thumbnails(){
+ const strip=document.createElement('div')
+ strip.className='thumbs'
+ photos.forEach((photo,i)=>{
+  const button=document.createElement('button')
+  button.dataset.id='property.gallery.thumbnail'
+  button.dataset.index=i
+  button.setAttribute('aria-label','Show photograph '+(i+1))
+  const image=new Image()
+  image.loading='lazy'
+  image.alt=''
+  image.src=photo.thumbnail
+  button.append(image)
+  strip.append(button)
+ })
+ dialog.append(strip)
+ refresh()
+}
+function show(content,full=false){
+ dialog.className=full?'full':''
+ dialog.innerHTML='<div class="row"><b>'+p.address+'</b>'+btn('property.close','Close ×')+'</div>'+content
+ dialog.showModal()
+ refresh()
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-id]')
+ if(e.target.closest('dialog a'))dialog.close()
+ switch(el?.dataset.id){
+ case 'property.close':dialog.close();break
+ case 'property.favorite':
+ saved=!saved;refresh()
+ try{localStorage.setItem(p.folio,saved?'yes':'no')}catch{}
+ break
+ case 'property.menu':show(['home','overview','location','details','mortgage','schools','contact'].map(id=>`<a data-id="nav.${id}" href="#${id}">${id[0].toUpperCase()+id.slice(1)}</a>`).join(''));break
+ case 'property.gallery.collapse':
+ el.textContent=$('figure').classList.toggle('fold')?'︾':'︽'
+ el.setAttribute('aria-label',el.textContent==='︾'?'Expand gallery':'Collapse gallery');break
+ case 'property.gallery.fullscreen':case 'property.gallery.open':
+ if(!galleryCount)return
+ show(`<figure id="viewer"></figure><div class="row">${btn('property.gallery.prev','‹','','aria-label="Previous photo"')}<span id="caption" aria-live="polite"></span>${btn('property.gallery.next','›','','aria-label="Next photo"')}</div>`,true)
+ thumbnails();break
+ case 'property.gallery.thumbnail':move(Number(el.dataset.index)-index);break
+ case 'property.gallery.next':move(1);break
+ case 'property.gallery.prev':move(-1);break
+ case 'property.description.expand':
+ $('#extra').hidden=!$('#extra').hidden
+ el.textContent=$('#extra').hidden?'Read More':'Read Less'
+ el.setAttribute('aria-expanded',!$('#extra').hidden);break
+ case 'property.map':$('.map').outerHTML=`<iframe title="Property location" src="${mapUrl}&output=embed"></iframe><a data-id="property.map.external" href="${mapUrl}">Open map separately</a>`;break
+ case 'property.share':{
+ const url=location.protocol==='file:'?'https://site.srcincotta.com/copy/discoverhomesmiami.com':location.href
+ if(navigator.share)try{await navigator.share({title:p.address,url});return}catch(err){if(err.name==='AbortError')return}
+ show('<label>Share link<input readonly></label>'+btn('property.copy','Copy link'))
+ $('dialog input').value=url;break}
+ case 'property.copy':$('dialog input').select()
+ try{await navigator.clipboard.writeText($('dialog input').value);el.textContent='Copied'}catch{el.textContent='Copy selected text'}break
+ }
+})
+dialog.addEventListener('close',()=>{if(!dialog.open)dialog.replaceChildren()})
+dialog.onkeydown=e=>{
+ if(dialog.className!=='full')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  move(e.key==='ArrowLeft'?-1:1)
+ }
+ if(e.key==='Escape')dialog.close()
+}
+let start
+document.addEventListener('touchstart',e=>{
+ start=e.touches.length===1&&e.target.closest('figure')?e.touches[0]:null
+},{passive:true})
+document.addEventListener('touchcancel',()=>{start=null})
+document.addEventListener('touchend',e=>{
+ const first=start
+ start=null
+ if(!first||e.touches.length||window.visualViewport?.scale>1)return
+ const end=e.changedTouches[0],dx=first.clientX-end.clientX
+ if(Math.abs(dx)>Math.max(45,Math.abs(first.clientY-end.clientY)))move(Math.sign(dx))
+},{passive:true})
+function sticky(){$('nav').hidden=$('.notice').getBoundingClientRect().bottom>0}
+addEventListener('scroll',sticky,{passive:true})
+sticky();refresh()
+
+// Explicit opt-in, local callback only.
+window.observeListing=emit=>{
+ const ctrl=new AbortController(),opts={signal:ctrl.signal}
+ const listen=(target,event,fn)=>target.addEventListener(event,fn,opts)
+ for(const type of ['click','input'])listen(document,type,e=>{
+ const id=e.target.closest('[data-id]')?.dataset.id
+ if(id)emit({type,id})
+ })
+ listen(window,'hashchange',()=>emit({type:'navigation',id:document.getElementById(location.hash.slice(1))?.id}))
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>emit({type:'visibility',id:e.target.id,visible:e.isIntersecting})))
+ document.querySelectorAll('main [id]').forEach(el=>io.observe(el))
+ let last=performance.now(),active=document.hasFocus()&&!document.hidden
+ function dwell(){
+ const now=performance.now()
+ if(active)emit({type:'dwell',ms:now-last})
+ active=document.hasFocus()&&!document.hidden;last=now
+ }
+ listen(document,'visibilitychange',dwell)
+ for(const type of ['focus','blur','pagehide'])listen(window,type,dwell)
+ const mo=new MutationObserver(entries=>entries.forEach(({target,attributeName})=>emit({type:'state',id:target.dataset.id||target.tagName,attributeName,value:target.getAttribute(attributeName)})))
+ mo.observe(document.body,{subtree:true,attributeFilter:['aria-expanded','aria-pressed','hidden','open']})
+ return {feedback:rating=>{if([1,2,3,4,5].includes(rating))emit({type:'feedback',rating})},stop(){dwell();ctrl.abort();io.disconnect();mo.disconnect()}}
+}
+
+</script></body></html>

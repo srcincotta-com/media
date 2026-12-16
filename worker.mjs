@@ -4,7 +4,7 @@ const denial=(code)=>new Response('Private archive · '+code,{status:403,headers
 export default {async fetch(req,env){
  const url=new URL(req.url)
  const members = new Set((env.MEMBERS || '').split(',').filter(Boolean))
- if(!['https://media.srcincotta.com','https://auth.srcincotta.com'].includes(url.origin)||!['GET','HEAD'].includes(req.method))return denial('request')
+ if(!['https://media.srcincotta.com','https://auth.srcincotta.com'].includes(url.origin)||(!['GET','HEAD'].includes(req.method)&&!(url.hostname==='media.srcincotta.com'&&url.pathname.startsWith('/api/')&&['POST','PUT'].includes(req.method))))return denial('request')
  if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.TEAM_URL)||!env.ACCESS_AUD)return denial('settings')
  let stage='session'
  try{
@@ -25,6 +25,7 @@ export default {async fetch(req,env){
  if (url.hostname === 'auth.srcincotta.com') {
    return Response.redirect('https://media.srcincotta.com/screenshots',302)
  }
+ if(url.pathname==='/'||url.pathname==='/preview'||url.pathname.startsWith('/api/'))return studio(req,env)
  const send = (data,type,status=200) => new Response(req.method==='HEAD'?null:data,{
    status, headers:{
      'Content-Type':type,

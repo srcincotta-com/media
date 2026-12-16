@@ -5,3 +5,7 @@ bundle.mjs
 *.zip
 conversations*.json
 .dev.vars*
+
+.private/
+__pycache__/
+deploy.mjs
